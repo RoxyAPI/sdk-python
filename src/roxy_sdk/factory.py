@@ -6596,14 +6596,14 @@ class CrystalsDomain(_BaseDomain):
         return await self._get_async(f"/crystals/birthstone/{month}", params=params or None)
 
     def get_crystal(self, *, id: str, lang: str | None = None) -> Any:
-        """Get crystal by id - Crystal healing properties API"""
+        """Get crystal by id - Crystal meanings API"""
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._get(f"/crystals/{id}", params=params or None)
 
     async def get_crystal_async(self, *, id: str, lang: str | None = None) -> Any:
-        """Get crystal by id - Crystal healing properties API (async)"""
+        """Get crystal by id - Crystal meanings API (async)"""
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
