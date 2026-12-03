@@ -5795,7 +5795,7 @@ class KabbalahDomain(_BaseDomain):
 
 
 class TarotDomain(_BaseDomain):
-    """Tarot reading API with the complete 78-card Rider-Waite-Smith deck and card meanings for love, career, health, and sp..."""
+    """Tarot reading API with an original 78-card deck that takes your brand colours, and card meanings in the Rider-Waite-S..."""
 
     def cast_career_spread(self, *, question: str | None = None, seed: str | None = None, lang: str | None = None) -> Any:
         """Career spread, 7 cards - Career tarot reading API"""
