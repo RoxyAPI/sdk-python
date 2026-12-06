@@ -1699,7 +1699,7 @@ class VedicAstrologyDomain(_BaseDomain):
             params["lang"] = lang
         return await self._post_async(f"/vedic-astrology/shadbala", body, params=params or None)
 
-    def calculate_transit(self, *, birth_date: str, birth_time: str, transit_date: str, transit_time: str | None = None, latitude: float, longitude: float, timezone: str | None = None, coordinate_system: str | None = None) -> Any:
+    def calculate_transit(self, *, birth_date: str, birth_time: str, transit_date: str, transit_time: str | None = None, latitude: float, longitude: float, timezone: str | None = None, coordinate_system: str | None = None, lang: str | None = None) -> Any:
         """Transit Analysis - Compare current planets to natal chart (Gochar)"""
         body: dict[str, Any] = {}
         body["birthDate"] = birth_date
@@ -1713,9 +1713,12 @@ class VedicAstrologyDomain(_BaseDomain):
             body["timezone"] = timezone
         if coordinate_system is not None:
             body["coordinateSystem"] = coordinate_system
-        return self._post(f"/vedic-astrology/transit", body)
+        params: dict[str, Any] = {}
+        if lang is not None:
+            params["lang"] = lang
+        return self._post(f"/vedic-astrology/transit", body, params=params or None)
 
-    async def calculate_transit_async(self, *, birth_date: str, birth_time: str, transit_date: str, transit_time: str | None = None, latitude: float, longitude: float, timezone: str | None = None, coordinate_system: str | None = None) -> Any:
+    async def calculate_transit_async(self, *, birth_date: str, birth_time: str, transit_date: str, transit_time: str | None = None, latitude: float, longitude: float, timezone: str | None = None, coordinate_system: str | None = None, lang: str | None = None) -> Any:
         """Transit Analysis - Compare current planets to natal chart (Gochar) (async)"""
         body: dict[str, Any] = {}
         body["birthDate"] = birth_date
@@ -1729,7 +1732,10 @@ class VedicAstrologyDomain(_BaseDomain):
             body["timezone"] = timezone
         if coordinate_system is not None:
             body["coordinateSystem"] = coordinate_system
-        return await self._post_async(f"/vedic-astrology/transit", body)
+        params: dict[str, Any] = {}
+        if lang is not None:
+            params["lang"] = lang
+        return await self._post_async(f"/vedic-astrology/transit", body, params=params or None)
 
     def cast_kp_horary_chart(self, *, horary_number: int, date: str, time: str, latitude: float, longitude: float, timezone: str | None = None, ayanamsa: str | None = None, ayanamsa_value: float | None = None, node_type: str | None = None, focus: str | None = None, lang: str | None = None) -> Any:
         """Cast a KP horary (Prashna) chart from a number 1-249 - KP Horary API"""
