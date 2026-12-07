@@ -7075,7 +7075,7 @@ class UsageDomain(_BaseDomain):
 class ReportsDomain(_BaseDomain):
     """Branded reports built from the API: a natal chart and more as a print-ready PDF, self-contained HTML or Markdown, whi..."""
 
-    def generate_bazi_report(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, day_boundary: str | None = None, year_boundary: str | None = None, hour_clock: str | None = None, gender: str, year: int, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_bazi_report(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, day_boundary: str | None = None, year_boundary: str | None = None, hour_clock: str | None = None, gender: str, year: int, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """BaZi report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7101,12 +7101,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/bazi", body, params=params or None)
 
-    async def generate_bazi_report_async(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, day_boundary: str | None = None, year_boundary: str | None = None, hour_clock: str | None = None, gender: str, year: int, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_bazi_report_async(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, day_boundary: str | None = None, year_boundary: str | None = None, hour_clock: str | None = None, gender: str, year: int, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """BaZi report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7132,12 +7134,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/bazi", body, params=params or None)
 
-    def generate_human_design_report(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, node_type: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_human_design_report(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, node_type: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Human Design report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7157,12 +7161,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/human-design", body, params=params or None)
 
-    async def generate_human_design_report_async(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, node_type: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_human_design_report_async(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, node_type: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Human Design report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7182,12 +7188,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/human-design", body, params=params or None)
 
-    def generate_kundli_report(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str | None = None, ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_kundli_report(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str | None = None, ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Kundli report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7208,12 +7216,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/kundli", body, params=params or None)
 
-    async def generate_kundli_report_async(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str | None = None, ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_kundli_report_async(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str | None = None, ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Kundli report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7234,12 +7244,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/kundli", body, params=params or None)
 
-    def generate_matchmaking_report(self, *, person1: dict[str, Any], person2: dict[str, Any], ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_matchmaking_report(self, *, person1: dict[str, Any], person2: dict[str, Any], ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Kundli matching report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["person1"] = person1
@@ -7256,12 +7268,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/matchmaking", body, params=params or None)
 
-    async def generate_matchmaking_report_async(self, *, person1: dict[str, Any], person2: dict[str, Any], ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_matchmaking_report_async(self, *, person1: dict[str, Any], person2: dict[str, Any], ayanamsa: str | None = None, ayanamsa_value: float | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Kundli matching report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["person1"] = person1
@@ -7278,12 +7292,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/matchmaking", body, params=params or None)
 
-    def generate_natal_report(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str, node_type: str | None = None, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_natal_report(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str, node_type: str | None = None, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Natal chart report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7303,12 +7319,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/natal", body, params=params or None)
 
-    async def generate_natal_report_async(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str, node_type: str | None = None, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_natal_report_async(self, *, date: str, time: str, latitude: float, longitude: float, timezone: str, node_type: str | None = None, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Natal chart report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7328,12 +7346,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/natal", body, params=params or None)
 
-    def generate_numerology_report(self, *, full_name: str, year: int, month: int, day: int, current_year: int | None = None, target_date: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_numerology_report(self, *, full_name: str, year: int, month: int, day: int, current_year: int | None = None, target_date: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Numerology report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["fullName"] = full_name
@@ -7352,12 +7372,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/numerology", body, params=params or None)
 
-    async def generate_numerology_report_async(self, *, full_name: str, year: int, month: int, day: int, current_year: int | None = None, target_date: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_numerology_report_async(self, *, full_name: str, year: int, month: int, day: int, current_year: int | None = None, target_date: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Numerology report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["fullName"] = full_name
@@ -7376,12 +7398,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/numerology", body, params=params or None)
 
-    def generate_synastry_report(self, *, person1: dict[str, Any], person2: dict[str, Any], house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_synastry_report(self, *, person1: dict[str, Any], person2: dict[str, Any], house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Synastry report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["person1"] = person1
@@ -7396,12 +7420,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/synastry", body, params=params or None)
 
-    async def generate_synastry_report_async(self, *, person1: dict[str, Any], person2: dict[str, Any], house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_synastry_report_async(self, *, person1: dict[str, Any], person2: dict[str, Any], house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Synastry report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["person1"] = person1
@@ -7416,12 +7442,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/synastry", body, params=params or None)
 
-    def generate_tarot_report(self, *, spread: str | None = None, question: str | None = None, seed: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_tarot_report(self, *, spread: str | None = None, question: str | None = None, seed: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Tarot reading report - Branded PDF report API"""
         body: dict[str, Any] = {}
         if spread is not None:
@@ -7438,12 +7466,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/tarot", body, params=params or None)
 
-    async def generate_tarot_report_async(self, *, spread: str | None = None, question: str | None = None, seed: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_tarot_report_async(self, *, spread: str | None = None, question: str | None = None, seed: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Tarot reading report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         if spread is not None:
@@ -7460,12 +7490,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return await self._post_async(f"/reports/tarot", body, params=params or None)
 
-    def generate_yearly_forecast_report(self, *, date: str, time: str, year: int, latitude: float, longitude: float, timezone: str, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    def generate_yearly_forecast_report(self, *, date: str, time: str, year: int, latitude: float, longitude: float, timezone: str, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Yearly forecast report - Branded PDF report API"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7484,12 +7516,14 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
         return self._post(f"/reports/yearly-forecast", body, params=params or None)
 
-    async def generate_yearly_forecast_report_async(self, *, date: str, time: str, year: int, latitude: float, longitude: float, timezone: str, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, lang: str | None = None) -> Any:
+    async def generate_yearly_forecast_report_async(self, *, date: str, time: str, year: int, latitude: float, longitude: float, timezone: str, house_system: str | None = None, format: str | None = None, branding: dict[str, Any] | None = None, page: dict[str, Any] | None = None, readings: bool | None = None, save_token: str | None = None, lang: str | None = None) -> Any:
         """Yearly forecast report - Branded PDF report API (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
@@ -7508,6 +7542,8 @@ class ReportsDomain(_BaseDomain):
             body["page"] = page
         if readings is not None:
             body["readings"] = readings
+        if save_token is not None:
+            body["saveToken"] = save_token
         params: dict[str, Any] = {}
         if lang is not None:
             params["lang"] = lang
