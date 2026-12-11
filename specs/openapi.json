@@ -1576,7 +1576,36 @@
                 "interpretation": {
                   "type": "string",
                   "example": "harmonious",
-                  "description": "Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display."
+                  "description": "Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display. Read aspectInterpretation for the sentence a reader sees."
+                },
+                "aspectInterpretation": {
+                  "type": "object",
+                  "properties": {
+                    "summary": {
+                      "type": "string",
+                      "example": "Your North Node in Aquarius points toward less familiar ground, while the South Node in Leo marks what you already know by heart.",
+                      "description": "Short read of THIS pair of bodies as the aspect joins them in this chart. Type, orb, strength and motion stay in the fields beside it. Translated in place, so it arrives in the requested language."
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": [
+                        "polarity",
+                        "tension",
+                        "balance",
+                        "relationship",
+                        "compromise"
+                      ],
+                      "description": "Themes this aspect activates between the two bodies. Translated in place, so they arrive in the requested language."
+                    }
+                  },
+                  "required": [
+                    "summary",
+                    "keywords"
+                  ],
+                  "description": "Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card."
                 },
                 "meaning": {
                   "type": "object",
@@ -1643,7 +1672,8 @@
                 "orb",
                 "isApplying",
                 "strength",
-                "interpretation"
+                "interpretation",
+                "aspectInterpretation"
               ]
             },
             "description": "All aspects found between the specified planets, with strength, orb, and interpretation."
@@ -1808,6 +1838,20 @@
               "byType"
             ],
             "description": "Aspect summary with counts by nature and type."
+          },
+          "aspectsInterpretation": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "description": "Narrative summary of the overall aspect pattern in this chart.",
+                "example": "Friction drives this chart, which tends to make you someone who grows by working things through rather than waiting for them to settle."
+              }
+            },
+            "required": [
+              "summary"
+            ],
+            "description": "Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep."
           }
         },
         "required": [
@@ -1816,7 +1860,8 @@
           "timezone",
           "aspectsFound",
           "aspects",
-          "summary"
+          "summary",
+          "aspectsInterpretation"
         ]
       },
       "AspectsRequest": {
@@ -1847,6 +1892,20 @@
             ],
             "description": "Timezone: an IANA name (e.g. \"America/New_York\", \"Europe/London\", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time.",
             "example": "America/New_York"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "example": 40.7128,
+            "description": "Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it."
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "example": -74.006,
+            "description": "Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth."
           },
           "planets": {
             "type": "array",
@@ -3568,8 +3627,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "The fixed star Regulus sits within 0.6 degrees of your Sun, a star of Mars and Jupiter nature in classical astrology. A star this close to a chart point colors how that point expresses itself with its traditional meaning.",
-                  "description": "Plain language meaning of this star contact, blending the star traditional nature with the chart point. Localized to the requested language."
+                  "example": "Regulus, which Ptolemy reads as Mars and Jupiter in nature, sits within 0.7\u00b0 of the Sun: command, ambition and a generous pride are the heart of its lore; your sense of purpose and the way you shine pick up that tone.",
+                  "description": "Reading of this star contact, one sentence in the requested language: the star and its planetary nature as Ptolemy or Vivian Robson gives it, what the star brings, and what the touched planet or angle carries. Two births with the same star on the same point rarely read the same words."
                 }
               },
               "required": [
@@ -3583,8 +3642,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Fixed star positions for July 15, 1990 at 2:30 PM, with 3 conjunctions within 1\u00b0, the tightest Regulus on Sun.",
-            "description": "Short overview of the fixed-star report for previews and report intros: the number of conjunctions inside the orb and the tightest one found, or a plain statement that no star touches the chart. Localized to the requested language."
+            "example": "In the classical method of Ptolemy, with the star lore Vivian Robson gathered in 1923, 3 conjunctions with a fixed star fall within 1\u00b0 of a chart point. The contact to read first is Regulus within 0.7\u00b0 of the Sun, the closest the stars come to your chart.",
+            "description": "The whole fixed-star reading in the requested language, ahead of the contacts: how many fall inside the orb and the tightest one, or, when none does, the nearest star and how far it sits."
           }
         },
         "required": [
@@ -3699,8 +3758,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your Part of Fortune falls in Aries, marking the body, health, material wellbeing, and the flow of fortune through your life. Lots are sensitive points derived by arc from the Ascendant, Sun, Moon, and planets, with the formula reversed between day and night charts.",
-                  "description": "Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "Part of Fortune in Leo lands in your ninth house: you do well when daily life lets you shine, with room for warmth, play and generous gestures; your outlook sets the course of daily life, so teaching, learning and faith in the future help.",
+                  "description": "One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language."
                 }
               },
               "required": [
@@ -3717,8 +3776,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Seven Hermetic lots for 1990-07-15 cast from a night chart: Fortune, Spirit, Eros, Necessity, Courage, Victory, and Nemesis, each projected by arc from the Ascendant.",
-            "description": "Short overview of the lot set for previews and report intros."
+            "example": "Hellenistic astrologers use the system Paulus handed down, in which the seven lots sketch circumstance, purpose, desire, duty, daring, aims and limits; in your chart the Part of Eros, Part of Necessity and Part of Courage sit together in the water signs: feeling leads here, and intuition about what others sense guides your approach to these themes. In Scorpio, the Part of Necessity sits in your first house, one of the two most visible houses in your chart: duty is on display, so your handling of constraints is a large part of your reputation.",
+            "description": "Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language."
           }
         },
         "required": [
@@ -3920,8 +3979,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your Ceres in Gemini speaks to how you nurture and are nurtured, the cycles of nourishment, loss, and return, and the bond between caretaker and cared-for.",
-                  "description": "Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "Ceres in Gemini, in your seventh house: you nurture through talk, checking in, swapping news and giving people the words they were missing; close partnerships are where nurture flows both ways, and caring for one person deeply matters to you.",
+                  "description": "Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words."
                 }
               },
               "required": [
@@ -3940,8 +3999,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Asteroid goddess positions for 1990-07-15: Ceres, Pallas, Juno, and Vesta placed by sign, house, and retrograde motion.",
-            "description": "Short overview of the asteroid set for previews and report intros."
+            "example": "Astrologers read the asteroid goddesses as a second layer under the planets, and in your chart Pallas and Juno share the water signs: intuition leads, so moods and unspoken signals shape how these themes unfold for you. Your Juno in Scorpio occupies your first house, a house that faces the world: how you commit is plain to see, with high ideals for any lasting bond.",
+            "description": "The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is."
           }
         },
         "required": [
@@ -4108,36 +4167,36 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 360,
-                  "example": 140.58,
+                  "example": 238.34,
                   "description": "Absolute tropical ecliptic longitude of the apogee in degrees (0 to 360)."
                 },
                 "latitude": {
                   "type": "number",
-                  "example": -0.66,
+                  "example": -4.83,
                   "description": "Ecliptic latitude in degrees, the projection of the apogee off the ecliptic plane. Reaches up to about 5 degrees because the lunar orbit is inclined."
                 },
                 "sign": {
                   "type": "string",
-                  "example": "Leo",
+                  "example": "Scorpio",
                   "description": "Tropical zodiac sign the apogee falls in, naming where the suppressed instinct lives."
                 },
                 "degree": {
                   "type": "number",
                   "minimum": 0,
                   "maximum": 30,
-                  "example": 20.58,
+                  "example": 28.34,
                   "description": "Degree of the apogee within its zodiac sign (0 to 29.999)."
                 },
                 "house": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 12,
-                  "example": 7,
+                  "example": 1,
                   "description": "House placement (1 to 12) in the selected house system, the area of life where the Lilith theme plays out."
                 },
                 "speed": {
                   "type": "number",
-                  "example": 0.1108,
+                  "example": 0.1119,
                   "description": "Daily motion in degrees per day. The mean apogee is always positive (direct); the true apogee can be negative (retrograde)."
                 },
                 "isRetrograde": {
@@ -4147,8 +4206,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your mean Black Moon Lilith in Leo marks where you meet the wild, untamed, and unapologetic in yourself, the instincts you were taught to suppress and the line past which you refuse to be tamed or shamed.",
-                  "description": "Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "With Black Moon Lilith in Scorpio and your first house, you feel intensely and keep your own counsel, sharing your depths only where trust is earned; how you present yourself is where you insist on being unedited.",
+                  "description": "Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text."
                 },
                 "note": {
                   "type": "string",
@@ -4173,8 +4232,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Black Moon Lilith for 1961-08-04: mean apogee in Leo and true osculating apogee in Leo, each with sign, degree, house, and interpretation.",
-            "description": "Short overview of both variants for previews and report intros."
+            "example": "Modern astrologers, following French practice of the 1930s, treat Black Moon Lilith as the instinct that refuses to be made smaller, placed for you in Scorpio and your first house. Your Black Moon Lilith in Scorpio occupies your first house, a house that faces the world: a frank, unbending streak sits near the surface and often sets the tone of a first meeting.",
+            "description": "Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds."
           }
         },
         "required": [
@@ -7748,6 +7807,26 @@
       "DivisionalChartResponse": {
         "type": "object",
         "properties": {
+          "interpretation": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "example": "The Dasamsa narrows your birth chart down to career and the role you hold, and here its Lagna is Aquarius. Its lord, Saturn, withdraws to the eighth bhava of hidden depths, which turns the work you are known for inward, toward study, release and reflection.",
+                "description": "The division at a glance in two sentences: the life area this varga reads and the rashi on its Lagna (ascendant), then where the varga Lagna lord sits, by bhava."
+              },
+              "detailed": {
+                "type": "string",
+                "example": "You approach profession and reputation from a thoughtful distance, questioning how things are usually done. Right at the doorway of this area, the Lagna of your Dasamsa has company, as Jupiter adds faith and a generous first word.\n\nSaturn takes the grounded tone of Virgo into the role you play in public, relying on results more than promises. In the rashi of Mercury, a friendly ruler by nature, Saturn meets little resistance in your Dasamsa.\n\nFrom the eleventh bhava of networks and aims, the Sun, the karaka or significator of authority, adds to this area step by step through effort and contacts. Wherever dignity holds in your Dasamsa, this area gains backing: a dignity repeated from birth anchors Mars, and a Vargottama link ties Rahu and Ketu to birth. Mars gives you quick decisive action, so should a role ask more of you than you planned, answer with that.",
+                "description": "The varga read in three paragraphs: how the Lagna rashi meets this life area and each graha on the Lagna; the Lagna lord by the element of its rashi, where that rashi and its bhava pull apart, and its dignity and Vargottama standing in one line; the natural significator (karaka) of the division, or in D2 the Sun and Moon halves, then the other grahas exalted, in own rashi, debilitated or Vargottama here and a bhava holding three or more grahas, closed on the strongest of those facts. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+              }
+            },
+            "required": [
+              "summary",
+              "detailed"
+            ],
+            "description": "Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response."
+          },
           "division": {
             "type": "object",
             "properties": {
@@ -8052,6 +8131,7 @@
           }
         },
         "required": [
+          "interpretation",
           "division",
           "frame",
           "chart",
@@ -9088,7 +9168,7 @@
                 },
                 "deity": {
                   "type": "string",
-                  "example": "Pitris (Ancestors)",
+                  "example": "Pitris (ancestral spirits)",
                   "description": "Presiding deity of the nakshatra from Vedic mythology. Influences the spiritual quality and karmic themes of the planet placement."
                 },
                 "symbol": {
@@ -9098,8 +9178,8 @@
                 },
                 "characteristics": {
                   "type": "string",
-                  "example": "Magha natives are proud, authoritative, and deeply connected to their heritage. They often find themselves in leadership roles.",
-                  "description": "Personality traits and behavioral tendencies when a planet occupies this nakshatra. Used for character analysis and prediction."
+                  "example": "Magha, the bountiful, is the star of the Pitris, the ancestral spirits, and its symbol is the royal throne. It is traditionally said to signify dignity, lineage and an authority rooted in what came before, and muhurta texts class it among the fierce stars.",
+                  "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed). The same catalogue text for any graha in this nakshatra."
                 }
               },
               "required": [
@@ -9124,16 +9204,16 @@
                 },
                 "energy": {
                   "type": "string",
-                  "example": "Masculine, Fire",
-                  "description": "Elemental and gender classification of the rashi (Masculine/Feminine, Fire/Earth/Air/Water)."
+                  "example": "Aditya Indra",
+                  "description": "Aditya (solar deity) governing this rashi in Vedic tradition."
                 },
                 "characteristics": {
                   "type": "string",
-                  "example": "Intellectual, able to show restraint, comfortable with power, indulge in political games, manipulative",
-                  "description": "Key personality traits and behavioral tendencies of this zodiac sign in Vedic astrology."
+                  "example": "Simha, the Lion, is a fixed fire sign ruled by the Sun and named a royal sign in classical texts. Jyotish reads it as the sign of dignity, authority, generosity and the will to lead.",
+                  "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts. The same catalogue text for any graha in this rashi."
                 }
               },
-              "description": "Vedic zodiac sign (rashi) details including Sanskrit name, symbol, elemental energy, and personality characteristics. Present when interpretation data is available."
+              "description": "Vedic zodiac sign (rashi) details including Sanskrit name, symbol, governing Aditya, and traditional significations. Present when interpretation data is available."
             },
             "isRetrograde": {
               "type": "boolean",
@@ -9189,7 +9269,7 @@
               "lord": "Sun",
               "deity": "Agni (fire god)",
               "symbol": "Razor or Blade",
-              "characteristics": "Krittika natives are known for their sharp intellect, courage, and independent nature. They possess a fiery determination and often stand out as leaders in their field."
+              "characteristics": "Krittika is the old name of the Pleiades, presided over by Agni, the fire god, and marked by a razor or blade. Classical texts link it with sharp discernment, plain speech and cutting away what is not essential, and muhurta texts rank it as mixed, both soft and sharp."
             },
             "isRetrograde": false,
             "house": 9,
@@ -9200,7 +9280,7 @@
               "vedicName": "Vrishabha",
               "symbol": "Bull",
               "energy": "Aryaman Aditya",
-              "characteristics": "Value family, traditions, distinguished in nature"
+              "characteristics": "Vrishabha, the Bull, is a fixed earth sign ruled by Venus. Jyotish reads it as the sign of steadiness, endurance, comfort and lasting value, slow to change and patient in building."
             }
           },
           "description": "Everything computed for one graha: its rashi, degree in rashi and sidereal longitude, the nakshatra and pada it falls in, its Whole Sign house from the Lagna, retrogression, combustion where the question applies, and the Baladi avastha. Lagna carries the same shape as a planet."
@@ -9223,7 +9303,7 @@
               "lord": "Sun",
               "deity": "Agni (fire god)",
               "symbol": "Razor or Blade",
-              "characteristics": "Krittika natives are known for their sharp intellect, courage, and independent nature. They possess a fiery determination and often stand out as leaders in their field."
+              "characteristics": "Krittika is the old name of the Pleiades, presided over by Agni, the fire god, and marked by a razor or blade. Classical texts link it with sharp discernment, plain speech and cutting away what is not essential, and muhurta texts rank it as mixed, both soft and sharp."
             },
             "isRetrograde": false,
             "house": 9,
@@ -9234,7 +9314,7 @@
               "vedicName": "Vrishabha",
               "symbol": "Bull",
               "energy": "Aryaman Aditya",
-              "characteristics": "Value family, traditions, distinguished in nature"
+              "characteristics": "Vrishabha, the Bull, is a fixed earth sign ruled by Venus. Jyotish reads it as the sign of steadiness, endurance, comfort and lasting value, slow to change and patient in building."
             }
           }
         },
@@ -14122,8 +14202,8 @@
             },
             "characteristics": {
               "type": "string",
-              "example": "Creative, idealistic in nature, headstrong, good leader",
-              "description": "Key personality traits and behavioral tendencies of natives born under this rashi."
+              "example": "Mesha, the Ram, is a movable fire sign ruled by Mars. Classical texts tie it to courage, and Jyotish reads it as the sign of initiative, directness and the first push of any cycle.",
+              "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts."
             }
           },
           "required": [
@@ -14172,8 +14252,8 @@
           },
           "characteristics": {
             "type": "string",
-            "example": "Creative, idealistic in nature, headstrong, good leader",
-            "description": "Key personality traits and behavioral tendencies of natives born under this rashi."
+            "example": "Mesha, the Ram, is a movable fire sign ruled by Mars. Classical texts tie it to courage, and Jyotish reads it as the sign of initiative, directness and the first push of any cycle.",
+            "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts."
           }
         },
         "required": [
@@ -14223,31 +14303,31 @@
             },
             "symbol": {
               "type": "string",
-              "example": "Horse's Head",
+              "example": "Horse Head",
               "description": "Traditional symbol representing this nakshatra. Reflects its core nature and energy."
             },
             "characteristics": {
               "type": "string",
-              "example": "Energetic, pioneering, natural problem-solvers.",
-              "description": "Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra."
+              "example": "Ashwini belongs to the Ashwini Kumaras, the horse-headed twin gods, and its symbol is the head of a horse. Tradition reads it as the star of swift starts, quick skill and ready help, and muhurta texts count it among the light stars.",
+              "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed)."
             },
             "remedies": {
               "type": "object",
               "properties": {
                 "mantras": {
                   "type": "string",
-                  "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
-                  "description": "Recommended mantras for this nakshatra to enhance positive qualities."
+                  "example": "Its mantras are traditionally addressed to its presiding deity: Ashwini Kumaras.",
+                  "description": "The presiding deity to whom tradition addresses the mantras of this nakshatra."
                 },
                 "gemstones": {
                   "type": "string",
-                  "example": "Cat's eye or garnet to harness Ketu's energy.",
-                  "description": "Recommended gemstones aligned with the ruling planet of this nakshatra."
+                  "example": "The gem traditionally tied to its lord, Ketu, is chrysoberyl cat eye.",
+                  "description": "The navaratna gem of the graha that rules this nakshatra."
                 },
                 "rituals": {
                   "type": "string",
-                  "example": "Early morning meditation and engaging in acts of charity.",
-                  "description": "Spiritual practices and daily rituals beneficial for natives of this nakshatra."
+                  "example": "On days when the Moon is in this star, muhurta texts favor learning, the arts, crafts and adornment.",
+                  "description": "What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class."
                 }
               },
               "required": [
@@ -14306,31 +14386,31 @@
           },
           "symbol": {
             "type": "string",
-            "example": "Horse's Head",
+            "example": "Horse Head",
             "description": "Traditional symbol representing this nakshatra. Reflects its core nature and energy."
           },
           "characteristics": {
             "type": "string",
-            "example": "Energetic, pioneering, natural problem-solvers.",
-            "description": "Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra."
+            "example": "Ashwini belongs to the Ashwini Kumaras, the horse-headed twin gods, and its symbol is the head of a horse. Tradition reads it as the star of swift starts, quick skill and ready help, and muhurta texts count it among the light stars.",
+            "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed)."
           },
           "remedies": {
             "type": "object",
             "properties": {
               "mantras": {
                 "type": "string",
-                "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
-                "description": "Recommended mantras for this nakshatra to enhance positive qualities."
+                "example": "Its mantras are traditionally addressed to its presiding deity: Ashwini Kumaras.",
+                "description": "The presiding deity to whom tradition addresses the mantras of this nakshatra."
               },
               "gemstones": {
                 "type": "string",
-                "example": "Cat's eye or garnet to harness Ketu's energy.",
-                "description": "Recommended gemstones aligned with the ruling planet of this nakshatra."
+                "example": "The gem traditionally tied to its lord, Ketu, is chrysoberyl cat eye.",
+                "description": "The navaratna gem of the graha that rules this nakshatra."
               },
               "rituals": {
                 "type": "string",
-                "example": "Early morning meditation and engaging in acts of charity.",
-                "description": "Spiritual practices and daily rituals beneficial for natives of this nakshatra."
+                "example": "On days when the Moon is in this star, muhurta texts favor learning, the arts, crafts and adornment.",
+                "description": "What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class."
               }
             },
             "required": [
@@ -24912,7 +24992,7 @@
           "Western Astrology"
         ],
         "summary": "Calculate planetary aspects - Aspect finder for any date and time",
-        "description": "Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0\u00b0), oppositions (180\u00b0), trines (120\u00b0), squares (90\u00b0), sextiles (60\u00b0), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.",
+        "description": "Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0\u00b0), oppositions (180\u00b0), trines (120\u00b0), squares (90\u00b0), sextiles (60\u00b0), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.",
         "security": [
           {
             "apiKey": []
@@ -32574,37 +32654,37 @@
                     },
                     "overview": {
                       "type": "string",
-                      "example": "The mellow Moon sweeps into Scorpio, your sector of intimacy and joint assets, today, rousing a yearning for familiar comforts. Meanwhile, your zone of identity holds empathic Neptune, bringing a poetic, wistful feeling. A sense of humor like yours can lighten weighty matters. Whenever you feel unsure which way to lean, you could pick the lighter path. A crowded calendar can leave hardly any room for fun, yet a quick treat can fit anyway. Most of all, there's plenty of room for joy here.",
+                      "example": "The mellow Moon sweeps into Scorpio, your sector of intimacy and joint assets, today, heightening a homebody longing for tranquility. In addition, your house of identity and presence holds empathic Neptune for about twelve years to come, dissolving the border of dream and waking. Whenever you feel unsure which way to lean, you could picture both outcomes. One offhand remark can replay in your head long after, yet its weight is yours to set. Most of all, you merit the good you give.",
                       "description": "The event of the day that most reaches home, roots and the self, or on a quiet day a standing planet, written as the five topic fields are and opening on the lead of column whenever focus is overview. Typically 80 to 120 words. Join it with love, career, health and finance for a general reading built from the six sections. Deterministic: the same sign and period always returns the same text."
                     },
                     "love": {
                       "type": "string",
-                      "example": "Big-picture Jupiter travels through your home realm, likely feeding a ravenous appetite for connection. Plus, harmonious Venus is in your realm of money, sparking a deep craving for slow dinners. Far more hearts may be fond of you than you imagine. Optimism can wear thin if the search has felt like hard work; still, a breezier approach can renew hope. A soft touch can say a great deal. If matters of love seem more tangled than usual, why not check what was meant?",
+                      "example": "Big-picture Jupiter travels through your home realm, likely swelling an optimistic faith in love. Separately, balance between two people could come through give and take. Plus, harmonious Venus is in your realm of money, heightening a luxurious appetite for affection. Opening up to a new person might appear riskier than polite distance; still, a single courageous step can bridge it. Your heart knows how to find joy again. If a playful, open mood seems to take hold, you might laugh out loud.",
                       "description": "Love and relationship forecast, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches romance and partnership, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries romance and partnership; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "career": {
                       "type": "string",
-                      "example": "Your identity zone holds the radiant Sun, lifting quiet pride over finished work. You want tougher standards for yourself while your identity house spotlights steady Saturn. Dependable follow-up may be what people remember about you. A busy schedule can push your own aims to the very bottom, but you can choose where to focus. If your hard work seems to go a little unnoticed, speak up sooner, own your voice or claim your wins. Your ideas carry real weight here.",
+                      "example": "Your identity zone holds the radiant Sun, lifting quiet pride over finished work. Slow progress asks for calm persistence while your identity house spotlights steady Saturn. Questions you ask may reveal sharper thinking than first appears. Endless small interruptions might chip away at the deep focus you prize, but guarded hours can protect that focus. If a win leaves you hungry for the next, refresh your resume, aim one notch higher or court a tougher challenge. A winding path can lead somewhere good.",
                       "description": "Career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches career, work and reputation, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "health": {
                       "type": "string",
-                      "example": "Your limits deserve some love once methodical Saturn moves through your domain of identity and presence. Meanwhile, your solitude domain holds your sign ruler Mars until April 9, fueling a bold urge to get stronger. Tending to your well-being may be turning into a firmer habit; call this a sign of good self-care. If tension seems to hum louder than usual, try to sip herbal tea. Saying yes to each favor leaves few hours just for you, yet a polite no is perfectly fine. Never forget that listening to your body is wise care.",
+                      "example": "Limits may chafe your mood once methodical Saturn moves through your domain of identity and presence. Meanwhile, your solitude domain holds your sign ruler Mars until April 9, channeling restless drive into motion. Slow, steady breaths are often there to settle your nerves. If motivation comes and goes like the tide, give yourself permission to move for joy. Every free hour filled with plans may drain more than it gives, yet you can leave one night unplanned. Never forget that small comforts can carry a long way.",
                       "description": "Health, energy, and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches health, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Tense money talk can tempt you into dodging the subject altogether, though you can start slowly and stay consistent. A modest indulgence could delight you as charming Venus in your money domain settles into square with Pluto today: pressure put to good use. Fine details bring a calm satisfaction since Mercury in your solitude domain steps into trine with jovial Jupiter today: an unforced, natural pace. If comparison creeps into how your finances feel, you might name your priorities. Trailblazing rams, an easy mind is its own wealth.",
+                      "example": "Advice from every direction can muddle what you actually think, though your gut deserves the last word. A desire to please may cost you as charming Venus in your money domain settles into square with Pluto today: pressure put to good use. You love hunting for smart deals since Mercury in your solitude domain steps into trine with jovial Jupiter today: an unforced, natural pace. Researching ahead of an expensive order may head off regret. If the digits on screen blur into a haze, try to total each column. Trailblazing rams, your judgment is sharper than you realize.",
                       "description": "Financial outlook and money-related guidance, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches finance, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "You want an opinion you rely on while your realm of solitude and inner life holds messenger Mercury. Meanwhile, you itch to say something unexpected when free-spirited Uranus drifts through your money zone. The right words tend to come once you slow down. What you prefer can fade away if everyone weighs in; still, what you want counts here too. Small acts can shape the life you want. If an old conversation keeps replaying in your head, why not draft a note, seek another view or forgive yourself?",
+                      "example": "A level head sorts facts from hopes while your realm of solitude and inner life holds messenger Mercury. Strangers and foreign voices could help widen your view. Meanwhile, routine grates on a restless spirit when Uranus drifts through your money zone. Measuring yourself against an admired figure can distort what you see; still, your own yardstick is the truer one. The gentlest choice tends to be strongest. If slow progress keeps testing your patience lately, why not persist with grace?",
                       "description": "The single actionable takeaway of the period. It opens on the event of the day that most reaches travel, belief, conversation and daily learning, or on a quiet day a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
                       "type": "string",
-                      "example": "Naming your value plainly may come easier than expected, Aries, so treat this like a nod to your worth. Warmth without strings is the wish when sensual Venus in your zone of money and personal worth squares Pluto today: friction that pushes growth. Something you already own could turn out unexpectedly handy. Likewise, your budget can tell a clearer story about what matters most. If a small indulgence has been tempting you more and more, feel welcome to treat yourself within reason. Just being you is already enough.",
+                      "example": "Naming your value plainly may come easier than expected, Aries, so treat this like a nod to your worth. Warmth without strings is the wish when sensual Venus in your zone of money and personal worth squares Pluto today: friction that pushes growth. Something you already own could turn out unexpectedly handy. Separately, your budget can tell a clearer story about what matters most. If a small indulgence has been tempting you more and more, feel welcome to treat yourself within reason. Just being you is already enough.",
                       "description": "The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column."
                     },
                     "focus": {
@@ -33382,12 +33462,12 @@
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Uneven bursts of pay can reduce planning ahead to little more than guesswork; still, short regular steps can carry you through. Your curious mind enjoys figures as clever Mercury in your realm of solitude steps into trine with Jupiter on Friday: a sense of natural ease. While your realm of money holds electric Uranus, options beyond the usual spark your curiosity. Also, affectionate Venus glides into Taurus, your zone of money, on Monday (up to April 24), lifting your joy in self-worth. Saying no to big outlays can guard what you value most: a form of self-respect. If cash flow feels tighter than you would like, why not mend an old coat, swap with friends or go without one thing? Level decisions usually hold up later.",
+                      "example": "Uneven bursts of pay can reduce planning ahead to little more than guesswork; still, short regular steps can carry you through. Your curious mind enjoys figures as clever Mercury in your realm of solitude steps into trine with Jupiter on Friday: a sense of natural ease. While your realm of money holds electric Uranus, options beyond the usual spark your curiosity. Also, affectionate Venus glides into Taurus, your zone of money, on Monday (up to April 24), lifting your joy in self-worth. Saying no to big outlays can guard what you value most. If cash flow feels tighter than you would like, why not mend an old coat, swap with friends or go without one thing? Level decisions usually hold up later.",
                       "description": "Weekly financial outlook, read into the whole-sign houses of this sign. It opens on the event of the week that most reaches finance, dated by its day, or on a quiet week a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 120 to 160 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Your realm of solitude and inner life hosts your ruler Mars until April 9, quietly quickening an impatient itch to decide. You're curious to swap notes while your solitude zone holds witty Mercury until April 15. Your tone eases a tense moment once Venus in your realm of money and personal worth sits square to magnetic Pluto on Friday, kicking up some productive pushback. A fair mind often helps you settle a thorny issue, a trusted voice of reason. An old habit can pull you back toward a choice you outgrew; still, daily steps add up in time. Rams, what suits you tends to feel lighter. If pressure to act fast keeps building up, never hesitate to name what you want.",
+                      "example": "Your realm of solitude and inner life hosts your ruler Mars until April 9, quietly quickening an impatient itch to decide. You're curious to swap notes while your solitude zone holds witty Mercury until April 15. Your tone eases a tense moment once Venus in your realm of money and personal worth sits square to magnetic Pluto on Friday, kicking up some productive pushback. A fair mind often helps you settle a thorny issue. An old habit can pull you back toward a choice you outgrew; still, daily steps add up in time. Rams, waiting well is a sturdy form of strength. If pressure to act fast keeps building up, never hesitate to name what you want.",
                       "description": "The single actionable takeaway of the period. It opens on the event of the week that most reaches travel, belief, conversation and daily learning, or on a quiet week a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
@@ -34148,7 +34228,7 @@
                     "overview": {
                       "type": "string",
                       "example": "Your passion locks onto a single aim when your ruler Mars in your solitude sector makes a sextile to Uranus on April 8 and opens a well-lit path. If the noise in your life has grown louder recently, try to turn the volume down or step out for stillness. The best of you is already on show.",
-                      "description": "The event of the month that most reaches home, roots and the self, or on a quiet month a standing planet, written as the five topic fields are and opening on the lead of column whenever focus is overview. Typically 35 to 90 words. Join it with love, career, health and finance for a general reading built from the six sections. Deterministic: the same sign and period always returns the same text."
+                      "description": "The event of the month that most reaches home, roots and the self, or on a quiet month a standing planet, written as the five topic fields are and opening on the lead of column whenever focus is overview. Typically 50 to 90 words. Join it with love, career, health and finance for a general reading built from the six sections. Deterministic: the same sign and period always returns the same text."
                     },
                     "love": {
                       "type": "string",
@@ -34158,21 +34238,21 @@
                     "career": {
                       "type": "string",
                       "example": "If advancement has been heavy on your thoughts, you might find it worthwhile to map your next move. An urge to lead comes naturally as your sign ruler Mars in your identity house sextiles Pluto on April 16 and opens a chance worth taking. Bold-spirited rams, a promising opportunity may come into view.",
-                      "description": "Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
+                      "description": "Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "health": {
                       "type": "string",
-                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Training brings out your brave side once your ruler Mars in your identity domain moves into conjunction with Neptune on April 13, with a promising first step. A brighter mood follows a well-tended body. If sleep has been shorter than your body wants, you could quietly dim the lamps.",
-                      "description": "Monthly health and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches health, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
+                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Training brings out your brave side once your ruler Mars in your identity domain moves into conjunction with Neptune on April 13: a promising first step. A brighter mood follows a well-tended body. If sleep has been shorter than your body wants, you could quietly dim the lamps.",
+                      "description": "Monthly health and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches health, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Plans move ahead with happy ease as your sign ruler Mars reaches conjunction with Saturn in your identity zone April 19, with a new start to savor. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
-                      "description": "Monthly financial outlook and guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches finance, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
+                      "example": "Plans move ahead with happy ease as your sign ruler Mars reaches conjunction with Saturn in your identity zone April 19: a new start to savor. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
+                      "description": "Monthly financial outlook and guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches finance, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Direct talk stirs a joyful thrill when your ruler Mars comes into conjunction with Mercury in your domain of identity and presence April 20, with a blending of strengths. A warm exchange could brighten your day.",
+                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Direct talk stirs a joyful thrill when your ruler Mars comes into conjunction with Mercury in your domain of identity and presence April 20: a blending of strengths. A warm exchange could brighten your day.",
                       "description": "The single actionable takeaway of the period. It opens on the event of the month that most reaches travel, belief, conversation and daily learning, or on a quiet month a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
@@ -34999,7 +35079,7 @@
                     },
                     "health": {
                       "type": "string",
-                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, in turn stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating your body well pays off.",
+                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, steadily stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating your body well pays off.",
                       "description": "Yearly health, energy, and wellness outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches health, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
@@ -35014,7 +35094,7 @@
                     },
                     "column": {
                       "type": "string",
-                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward wanted goals. A community group could prove the highlight of your calendar, trailblazing rams. The future may seem hopeful once you talk it through. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, certain parts of you may ask for more space. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and listening to what your body wants could prevent tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
+                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward goals you crave. A community group could prove the highlight of your calendar, trailblazing rams. Team ventures may run more smoothly than you fear. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, your poise in a crowd may mature into an easy assurance. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and listening to what your body wants could prevent tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
                       "description": "The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column."
                     },
                     "focus": {
@@ -38218,7 +38298,7 @@
           "Western Astrology"
         ],
         "summary": "Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit",
-        "description": "Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.",
+        "description": "Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.",
         "security": [
           {
             "apiKey": []
@@ -38802,7 +38882,7 @@
           "Western Astrology"
         ],
         "summary": "Black Moon Lilith calculator - mean and true lunar apogee in the natal chart",
-        "description": "Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.",
+        "description": "Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.",
         "security": [
           {
             "apiKey": []
@@ -40570,7 +40650,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get divisional chart (Varga) - D2 to D60 Calculator",
-        "description": "Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).",
+        "description": "Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.",
         "security": [
           {
             "apiKey": []
@@ -63167,7 +63247,7 @@
           "Vedic Astrology"
         ],
         "summary": "List all 12 Rashis - Vedic Zodiac Signs Reference",
-        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
+        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
         "security": [
           {
             "apiKey": []
@@ -63201,7 +63281,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics.",
+            "description": "Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -63450,7 +63530,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get Rashi by ID - Vedic Zodiac Sign Detail",
-        "description": "Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.",
+        "description": "Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.",
         "security": [
           {
             "apiKey": []
@@ -63509,7 +63589,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.",
+            "description": "Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -63758,7 +63838,7 @@
           "Vedic Astrology"
         ],
         "summary": "List all 27 Nakshatras - Lunar Mansions Reference",
-        "description": "Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.",
+        "description": "Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.",
         "security": [
           {
             "apiKey": []
@@ -63792,7 +63872,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, personality characteristics, and traditional remedies.",
+            "description": "Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, significations, and traditional remedies.",
             "content": {
               "application/json": {
                 "schema": {
@@ -64041,7 +64121,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get Nakshatra by ID - Lunar Mansion Detail",
-        "description": "Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.",
+        "description": "Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.",
         "security": [
           {
             "apiKey": []
@@ -64115,7 +64195,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies (mantras, gemstones, rituals).",
+            "description": "Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies (mantras, gemstones, rituals).",
             "content": {
               "application/json": {
                 "schema": {
@@ -71477,7 +71557,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design connection chart - Two-person composite bodygraph compatibility",
-        "description": "Calculate a Human Design connection chart by overlaying two bodygraphs. For each of the 36 channels the dynamic between the two people is classified as electromagnetic, dominance, compromise, or companionship, the four mechanics of how two designs meet. Returns every active gate for each person, including hanging gates, the nine centers as defined or open in the combined bodygraph with which person defines each, the combined definition, and a count of each dynamic. Built for relationship, dating, and coaching tools.",
+        "description": "Calculate a Human Design connection chart by overlaying two bodygraphs. For each of the 36 channels the dynamic between the two people is classified as electromagnetic, dominance, compromise, or companionship, the four mechanics of how two designs meet. Returns every active gate for each person, including hanging gates, the nine centers as defined or open in the combined bodygraph with which person defines each, the combined definition, a count of each dynamic, and a second-person reading of the pair. Built for relationship, dating, and coaching tools.",
         "security": [
           {
             "apiKey": []
@@ -71512,6 +71592,18 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "personA": {
+                  "date": "1990-07-15",
+                  "time": "13:00:00",
+                  "timezone": "America/New_York"
+                },
+                "personB": {
+                  "date": "1992-03-20",
+                  "time": "09:15:00",
+                  "timezone": "America/Los_Angeles"
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -71658,6 +71750,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Being together may switch something on that neither of you feels alone, and Preservation (care for others joined to guarding the values that matter, 27-50) is where that charge lives. Combined, your charts hold seven defined centers, parts that run steadily whoever is around, falling into two separate halves. Two centers stay open in the composite, the Ajna and Head, places that borrow from the surroundings instead of keeping one setting, and the work of this bond tends to gather there, misreadings and depth alike.",
+                          "description": "The pair in three sentences: how the bond may feel, tied to its lead channel; the centers you define together and the shape they make; then the openness you share."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Their fluid sense of self tends to orient by your steady G Center, anchored in The Alpha, a sheltering influence that stays kind when you never ask them to settle as you have. They are open as well where you define your Throat, and what you carry there reaches them as a constant signal. Their Sacral hums with drive through Concentration, a supply you can borrow in short stretches and return before you are worn out. You stay open too where they define their Heart, so what they carry there lands with you as well. Something new switches on in the Spleen, defined by neither of you singly and by both together, a clarity to treat as shared rather than as either person owning it. You both define the Solar Plexus and Root on your own, a common footing where two fixed ways can meet as two certainties, easiest when neither expects the other to match. Two flexible minds meet in the open Ajna, which suits brainstorming more than settling arguments.\n\nYour half and their half of Preservation and Transformation (ambition checked by a sense for what lasts, 32-54) close only when you meet, a pairing named electromagnetic, a charge new to you both and easy to confuse with needing each other. Inside Preservation, your gate 27 adds care that lets people and projects thrive, and their gate 50 answers with guardianship of the values that keep a community safe. In The Alpha (leadership granted to a clear sense of direction, 7-31) and Recognition (a longing for new experience that pictures it ahead, 41-30) your wiring is complete and theirs stops halfway, so this is compromise: they may feel their angle drowned out, and saying so plainly keeps it from souring. Your half of Concentration (9-52) and Community (37-40) meets their complete wiring, an arrangement known as compromise, and your angle can go unheard unless you put it into words. Nothing in Preservation overrides how either of you is built to choose, which this system calls authority, the decision-making each design carries. A small, good thing may be waiting in the channel of Preservation, ready whenever you both are.",
+                          "description": "The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "personAGates": {
                       "type": "array",
                       "items": {
@@ -71872,6 +71984,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "totalChannels",
                     "channels",
                     "centers",
@@ -72122,7 +72235,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design Penta - Small-group BG5 operating system for three to five people",
-        "description": "Calculate the Human Design Penta (BG5, Base Group 5) for a small group of three to five people. The Penta is a trans-auric form built from a fixed set of six channels running only between the Sacral, the G Center, and the Throat. It reports which of the twelve Penta gates are filled and by whom, which of the six channels are defined Strengths, the upper leadership channels versus the lower generative channels, the 2/14 material core, and the functional gaps where no member supplies a role. Built for team, family, and group analysis tools. Below three people no Penta forms and above five a second Penta emerges, so the group size must be three to five.",
+        "description": "Calculate the Human Design Penta (BG5, Base Group 5) for a small group of three to five people. The Penta is a trans-auric form built from a fixed set of six channels running only between the Sacral, the G Center, and the Throat. It reports which of the twelve Penta gates are filled and by whom, which of the six channels are defined Strengths, the upper leadership channels versus the lower generative channels, the 2/14 material core, the functional gaps where no member supplies a role, and a second-person reading of the group. Built for team, family, and group analysis tools. Below three people no Penta forms and above five a second Penta emerges, so the group size must be three to five.",
         "security": [
           {
             "apiKey": []
@@ -72157,6 +72270,25 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "members": [
+                  {
+                    "date": "1990-07-15",
+                    "time": "13:00:00",
+                    "timezone": "America/New_York"
+                  },
+                  {
+                    "date": "1992-03-20",
+                    "time": "09:15:00",
+                    "timezone": "America/Los_Angeles"
+                  },
+                  {
+                    "date": "1985-11-02",
+                    "time": "18:40:00",
+                    "timezone": "Europe/London"
+                  }
+                ]
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -72244,6 +72376,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Purpose and fuel sit together at the center of the three of you, because The Beat (a felt direction backed by deep reserves of drive, 2-14), the Penta core, is complete and sits with two of you. Two rows held in balance describe the three of you, a Penta, the shared field of people who spend real time together, with four channels complete. Part of Inspiration sits in your charts, and there you also find one more channel open.",
+                          "description": "The group in two or three sentences: how it may feel together, tied to its lead Penta channel; how many of the six channels it completes and on which side; then the channels with a gap."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Purpose and fuel sit together in The Beat, held in full by one of you and in part by one more of you, the part of the Penta everything else leans on. A shared feel for where the group is headed tends to form around The Alpha (leadership granted to a clear sense of direction, 7-31), complete in one of you, with a gate in two more of you as well, giving everyone a frame to move within. More complete channels give your group shared memory from The Prodigal and a common pace from Rhythm besides.\n\nCreations take shape in Inspiration (creative work held up as an example that frees others, 1-8) through gate 1, held by two of you, yet gate 8 is missing, so carrying them out into view may wait for whoever brings that role. Your group reaches into Discovery as far as gate 46, held by two of you. Leaving space for the channel of Inspiration at your next gathering may tell the three of you more than any plan.",
+                          "description": "The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "memberCount": {
                       "type": "number",
                       "example": 4,
@@ -72421,6 +72573,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "memberCount",
                     "channels",
                     "gates",
@@ -72670,7 +72823,7 @@
           "Human Design"
         ],
         "summary": "Generate Human Design transit overlay - Current planetary activations on a natal bodygraph",
-        "description": "Overlay the current or any given planetary positions on a natal Human Design bodygraph to see which channels the transit temporarily completes. Returns the 13 transiting body activations with gate and line, the channels the transit completes beyond the natal definition split into personal channels where the transit supplies the partner gate of a natal gate and educational channels where the transit supplies both gates, the natally open centers those channels temporarily define, and a short factual summary. A transit is a single moment, so there is no Design side. When date and time are omitted the overlay is computed for now in UTC. Built for daily Human Design apps, transit widgets, and notification tools.",
+        "description": "Overlay the current or any given planetary positions on a natal Human Design bodygraph to see which channels the transit temporarily completes. Returns the 13 transiting body activations with gate and line, the channels the transit completes beyond the natal definition split into personal channels where the transit supplies the partner gate of a natal gate and educational channels where the transit supplies both gates, the natally open centers those channels temporarily define, a short factual summary, and a second-person reading of the transit for this chart. A transit is a single moment, so there is no Design side. When date and time are omitted the overlay is computed for now in UTC. Built for daily Human Design apps, transit widgets, and notification tools.",
         "security": [
           {
             "apiKey": []
@@ -72799,6 +72952,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "A pull toward opinions laid out with the details that back them may color the days until August 22, with Neptune completing Acceptance (17-62) for you. Behind it all, the Sun sits in gate 20, The Now, the backdrop everyone shares. Some of the loan is yours alone, to your open Ajna, an area that stays receptive and changeable; the rest, to your open Sacral, is weather the whole world shares.",
+                          "description": "The transit in a few sentences: how it may feel, tied to the longest channel it completes for you; the Sun gate, as the backdrop everyone shares or as part of your own chart; then what the sky does to your chart: the open centers it lends definition to, a channel it completes, or the quiet when nothing completes."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Where Neptune crosses gate 17, it meets your gate 62 and closes Acceptance, a connection that holds until August 22. The sky delivers clear opinions shaped from many possibilities, and in you it finds clear terms that carry understanding across. No gate of yours takes part in Charisma (a thought turned straight into action, 20-34), collective weather that moves through everyone rather than speaking to you.\n\nWhile the loan from Charisma lasts, your Sacral hums with drive that is not yours, a pace worth enjoying that belongs to the sky. Opinions may harden in your Ajna while the wiring of Acceptance holds them in place, borrowed sureness that tends to soften again when the transit passes. However sure your Sacral feels for now, the transit decides nothing; that stays with your authority, the inner way a design is built to decide. A passing sky can still leave something good behind, and the channel of Acceptance may be where you find it.",
+                          "description": "The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "date": {
                       "type": "string",
                       "example": "2026-05-23",
@@ -73016,6 +73189,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "time",
                     "timezone",
@@ -76256,7 +76430,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design Variables - The four arrows and Color, Tone, Base substructure",
-        "description": "Calculate the four Human Design Variable arrows for a birth moment: Determination and Environment on the design side, Perspective and Motivation on the personality side. Each arrow returns its Color, Tone, and Base numbers from the hexagram-line substructure, the left or right direction set by the Tone, and the sourced Color and direction labels. This is the advanced Rave Variables and Primary Health System layer beneath Type, Strategy, Authority, and Profile. Color, Tone, and Base shift with tiny differences in birth time, so each arrow carries a confidence flag that turns false near a Color or Tone boundary, and a precise birth time is essential. Built for Human Design apps offering PHS, diet, environment, and Rave Psychology readings.",
+        "description": "Calculate the four Human Design Variable arrows for a birth moment: Determination and Environment on the design side, Perspective and Motivation on the personality side. Each arrow returns its Color, Tone, and Base numbers from the hexagram-line substructure, the left or right direction set by the Tone, and the sourced Color and direction labels. This is the advanced Rave Variables and Primary Health System layer beneath Type, Strategy, Authority, and Profile. Color, Tone, and Base shift with tiny differences in birth time, so each arrow carries a confidence flag that turns false near a Color or Tone boundary, and a precise birth time is essential. Leads with an interpretation that reads the four arrows as one person, in second person. Built for Human Design apps offering Primary Health System, environment, and Rave Psychology readings.",
         "security": [
           {
             "apiKey": []
@@ -76364,6 +76538,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Your days hold both drive and flow, drive on what you notice first and why your mind engages and flow on how you absorb what comes and the surroundings that steady you, with the Variables in your chart, four small arrows for the fine print of how you work, split between them. Along with an unforced coolness and shelter with a view outward on your body side, which the system describes, your mind brings a careful single estimate and longing with a clear direction.",
+                          "description": "The four arrows in two or three sentences: how they lean together, strategic or receptive; what the body side and the mind side do; and, when an arrow sits on a boundary, which one a birth time minutes off could change."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "In your chart, what you take in rests with your Determination, colored Thirst; coolness that arrives unforced goes with you in this system, and Passive names that ease. Most likely Touch is how you know things first, with Feeling on the far side of the line.\n\nYou meet where you settle through your Environment, which carries Caves, and tucked into shelter and looking out, you are said to settle and think clearly, under the label Observer.\n\nProbability, on your Perspective, speaks to the way your attention works: your focus narrows to the most probable path and follows it closely, the Focused way of seeing.\n\nColored Desire, your Motivation answers for the reason your mind moves; a want moves you, and you aim straight for it, owning the pull without apology, a purposeful wanting labeled Strategic.\n\nProbability and Desire work as a pair in you, so what catches your eye usually turns into what you take up. When you think of your easiest days, is the Thirst the system names somewhere in them?",
+                          "description": "The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "arrows": {
                       "type": "array",
                       "items": {
@@ -76377,7 +76571,7 @@
                           "name": {
                             "type": "string",
                             "example": "Determination",
-                            "description": "Arrow name. Determination is the top-left arrow governing the Primary Health System and digestion, Environment the bottom-left arrow, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees."
+                            "description": "Arrow name. Determination is the top-left arrow, how the system reads the way a person takes things in, Environment the bottom-left arrow, the setting it pictures, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees."
                           },
                           "nameLocalized": {
                             "type": "string",
@@ -76391,7 +76585,7 @@
                           },
                           "layerLocalized": {
                             "type": "string",
-                            "example": "Sistema de Salud Primario",
+                            "example": "Sistema de Salud Primaria",
                             "description": "Layer name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "position": {
@@ -76431,77 +76625,77 @@
                           },
                           "color": {
                             "type": "number",
-                            "example": 4,
+                            "example": 3,
                             "description": "Color number from 1 to 6, the substructure level one octave finer than the line. Color selects the arrow theme, for example the determination family or the motivation."
                           },
                           "tone": {
                             "type": "number",
-                            "example": 1,
+                            "example": 6,
                             "description": "Tone number from 1 to 6, the substructure level beneath Color. Tone sets the arrow direction: tones 1 to 3 face left, tones 4 to 6 face right."
                           },
                           "base": {
                             "type": "number",
-                            "example": 4,
+                            "example": 1,
                             "description": "Base number from 1 to 5, the finest published subdivision of the wheel. Returned for completeness but treated as informational, since it is finer than most birth times can resolve."
                           },
                           "direction": {
                             "type": "string",
-                            "example": "left",
+                            "example": "right",
                             "description": "Arrow direction derived from the Tone. left for tones 1 to 3, right for tones 4 to 6."
                           },
                           "colorLabel": {
                             "type": "string",
-                            "example": "Touch",
+                            "example": "Thirst",
                             "description": "Name of the Color theme for this arrow, for example a determination family such as Touch, an environment such as Mountains, a perspective such as Personal, or a motivation such as Hope. Always English, whatever the lang parameter says. Use colorLabelLocalized for anything a reader sees."
                           },
                           "colorLabelLocalized": {
                             "type": "string",
-                            "example": "Tacto",
+                            "example": "Sed",
                             "description": "Color theme name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "directionLabel": {
                             "type": "string",
-                            "example": "Active",
+                            "example": "Passive",
                             "description": "Keynote of the arrow direction for this arrow, for example Active or Passive for Determination, Focused or Peripheral for Perspective. Always English, whatever the lang parameter says. Use directionLabelLocalized for anything a reader sees."
                           },
                           "directionLabelLocalized": {
                             "type": "string",
-                            "example": "Activo",
+                            "example": "Pasivo",
                             "description": "Arrow direction keynote in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "description": {
                             "type": "string",
-                            "example": "The top left arrow, fed by the design Sun and Earth. It describes how the body is built to take in and break down nourishment, sensation, and information, and it sets the cognitive potential that rests on that intake.",
+                            "example": "Your top left arrow, fed by your design Sun and Earth. In Human Design it describes how you are built to take things in: nourishment first, as the system tells it, and by extension information and experience.",
                             "description": "What this arrow is and what it governs."
                           },
                           "layerDescription": {
                             "type": "string",
-                            "example": "The body-side half of Variable, covering the Determination and Environment arrows. It addresses the form: the conditions under which the vehicle digests nourishment, and the place in which it meets least resistance.",
+                            "example": "The body side of your Variables, your Determination and Environment arrows. The system reads here the conditions under which you take things in and the setting in which you settle, offered as an experiment rather than a prescription.",
                             "description": "What the layer this arrow belongs to governs, the body side or the mind side."
                           },
                           "colorMeaning": {
                             "type": "string",
-                            "example": "Touch. Intake governed by contact and physical circumstance. What the body handles, and the state of the space it eats in, decide whether nourishment is absorbed or refused.",
+                            "example": "Thirst. The system reads your intake as tuned by temperature: whether things reach you warm or cool is said to matter to how well you take them in.",
                             "description": "Meaning of the Color for THIS arrow. The same Color number means something different under Determination than under Motivation, so this is the reading of colorLabel in context, not a generic gloss."
                           },
                           "toneMeaning": {
                             "type": "string",
-                            "example": "Security. The tonal architecture rests on a baseline of safety. What is sound, familiar, and survivable registers first, and everything built above it stands on that footing.",
+                            "example": "Acceptance. Your tone weighs whether a thing is right for you and takes it as it is.",
                             "description": "Meaning of the Tone. The six Tones are shared across all four arrows: the arrow does not change the Tone, it changes what the Tone qualifies."
                           },
                           "directionMeaning": {
                             "type": "string",
-                            "example": "Active. Intake is filtered on the way in. The body engages nourishment and information with focus and structure, and works best under specific, deliberate conditions rather than open-ended variety.",
+                            "example": "Passive. The system reads your intake as going best relaxed and open, several things taken in at once rather than one at a time.",
                             "description": "Meaning of the left or right direction for THIS arrow, the reading of directionLabel."
                           },
                           "baseName": {
                             "type": "string",
-                            "example": "Progressive",
+                            "example": "Reactive",
                             "description": "Name of the Base. Informational only: the Base is finer than any civil birth time can resolve. Always English, whatever the lang parameter says. Use baseNameLocalized for anything a reader sees."
                           },
                           "baseNameLocalized": {
                             "type": "string",
-                            "example": "Progresivo",
+                            "example": "Reactivo",
                             "description": "Base name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "cognition": {
@@ -76509,17 +76703,17 @@
                             "properties": {
                               "label": {
                                 "type": "string",
-                                "example": "Smell",
+                                "example": "Touch",
                                 "description": "Name of the Cognition, the strongest sense. One of six read off the Determination Tone: Smell, Taste, Outer Vision, Inner Vision, Feeling, Touch. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use labelLocalized for anything a reader sees."
                               },
                               "labelLocalized": {
                                 "type": "string",
-                                "example": "Olfato",
+                                "example": "Tacto",
                                 "description": "Cognition name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                               },
                               "description": {
                                 "type": "string",
-                                "example": "Smell. Immediate, pre-verbal recognition through the nose. The body reads safety and suitability in an instant, and does best taking in one source at a time rather than a crowded field.",
+                                "example": "Touch. The system names touch as your strongest sense: you know a thing by handling it, through physical contact.",
                                 "description": "How this Cognition discriminates what is correct for the body, and the conditions that sharpen it. Renderable as the Cognition paragraph of a Variables or Primary Health System report."
                               }
                             },
@@ -76531,7 +76725,7 @@
                           },
                           "confident": {
                             "type": "boolean",
-                            "example": true,
+                            "example": false,
                             "description": "Whether this arrow is far enough from a Color or Tone boundary to be reliable. When false the activation sits on a knife edge where the Color label or the arrow direction could flip with a more precise birth time, and the arrow should not be presented as fact."
                           }
                         },
@@ -76560,12 +76754,12 @@
                     },
                     "confident": {
                       "type": "boolean",
-                      "example": true,
+                      "example": false,
                       "description": "True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain."
                     },
                     "confidenceMarginDeg": {
                       "type": "number",
-                      "example": 0.00274,
+                      "example": 0.002737909255830788,
                       "description": "Boundary margin in degrees of ecliptic longitude used for the per-arrow confidence flag, the solar arc over a few minutes of clock time. An activation within this distance of a Color or Tone boundary is flagged low-confidence."
                     },
                     "baseDescription": {
@@ -76575,6 +76769,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "arrows",
                     "confident",
                     "confidenceMarginDeg",
@@ -93600,12 +93795,12 @@
                       "properties": {
                         "keynote": {
                           "type": "string",
-                          "example": "The nawal Ajaw, called AJPU\u02bc in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                          "example": "The nawal Ajaw, known as Ajpu\u02bc to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                           "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                         },
                         "numberReading": {
                           "type": "string",
-                          "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                          "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                           "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                         },
                         "numberBand": {
@@ -93619,7 +93814,7 @@
                             "type": "string"
                           },
                           "example": [
-                            "Finishes what was started and lets the result be seen"
+                            "Tends to finish what was started and let the result be seen"
                           ],
                           "description": "What the sign does well, as full sentences rather than keywords."
                         },
@@ -93629,13 +93824,13 @@
                             "type": "string"
                           },
                           "example": [
-                            "Needs the light on it and dims when the light moves"
+                            "May need the light on it and dim when the light moves"
                           ],
                           "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                         },
                         "guidance": {
                           "type": "string",
-                          "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                          "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                           "description": "The one thing worth doing differently under this sign."
                         }
                       },
@@ -94002,6 +94197,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "In the daykeeping of the Guatemalan highlands, your birth day 4 Ajaw carries the nawal they call Ajpu\u02bc. Light is perhaps your element, and others find their way by it. Your birth carries 4, a number of footing, the four sides a thing stands on, which colors how this nawal speaks in you. Try asking whether a challenge needs conquering or simply waiting through.",
+                          "description": "The birth day in a few sentences: the nawal by its K\u02bciche\u02bc name, what it gives you, how its number sets the pitch, and one possibility to try."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Read through the sun at its height, Ajaw gives you a strength and a matching blind spot. Others facing a trial often take heart from watching how you carry yours. Taking every trial head on can become a reflex, and some passages ask only for patience.\n\nInside the thirteen opened by 1 Kab\u02bcan, the moving earth and the idea, your birth takes step 4, under that opening tone. Fresh thinking that shifts an old assumption is what the earth in motion brings.\n\nDaykeepers draw a cross of five days through 4 Ajaw, two behind it, two ahead and your own in the middle. Behind you by eight days lies 9 Eb\u02bc, the long road, the arm that tells of your origins. Generosity given without counting is carried in by the long road. Eight days after your birth comes 12 Lamat, the ripe seed and the bright star, read as the direction your life leans toward. From the seed comes a knack for helping small beginnings take hold. Flanking you are 11 Ix, the jaguar of the mountain altars, before, and 10 Kimi, the crossing at an ending, after, each a strength kept within reach.\n\nYour place in the solar year is 3 K\u02bcank\u02bcin, where the yellow sun gives the period its name. The night you arrived was watched by G9, the ninth of the nine, the night that closes their round and the one the era itself began under, with the great count at 13.0.0.0.0. Seated at the start of Pop by the Classic set, 1 Kab\u02bcan bore the year you arrived. Creativity and careful thinking shape the stretch that follows.\n\nLet Ajaw find its own voice in you, plainly and without hurry.",
+                          "description": "The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call."
+                    },
                     "date": {
                       "type": "string",
                       "example": "2012-12-21",
@@ -94072,12 +94287,12 @@
                           "properties": {
                             "keynote": {
                               "type": "string",
-                              "example": "The nawal Ajaw, called AJPU\u02bc in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                              "example": "The nawal Ajaw, known as Ajpu\u02bc to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                               "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                             },
                             "numberReading": {
                               "type": "string",
-                              "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                              "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                               "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                             },
                             "numberBand": {
@@ -94091,7 +94306,7 @@
                                 "type": "string"
                               },
                               "example": [
-                                "Finishes what was started and lets the result be seen"
+                                "Tends to finish what was started and let the result be seen"
                               ],
                               "description": "What the sign does well, as full sentences rather than keywords."
                             },
@@ -94101,13 +94316,13 @@
                                 "type": "string"
                               },
                               "example": [
-                                "Needs the light on it and dims when the light moves"
+                                "May need the light on it and dim when the light moves"
                               ],
                               "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                             },
                             "guidance": {
                               "type": "string",
-                              "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                              "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                               "description": "The one thing worth doing differently under this sign."
                             }
                           },
@@ -94162,7 +94377,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The Haab date is 3 K\u02bcank\u02bcin, inside a period read this way: The yellow sun, ripening light, where the year turns toward its harvest.",
+                          "example": "On the 365-day Haab this is 3 K\u02bcank\u02bcin. Under the yellow sun the light ripens and the year turns toward its harvest.",
                           "description": "Composed reading of the Haab date, which reads differently on the seating day of a period."
                         }
                       },
@@ -94247,7 +94462,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The night belongs to G9 of the nine, a cycle that turns one step every day and closes every nine. The Maya names for the nine were never recorded, so the cycle is published by its glyph labels alone.",
+                          "example": "The night belongs to G9, the ninth of the nine, the night that closes their round and the one the era itself began under. Each of the nine holds one whole night in turn, and only their glyph labels survive.",
                           "description": "One line on the night lord, including why the nine carry labels rather than names."
                         }
                       },
@@ -94277,7 +94492,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The Haab year is carried by 5 Kab\u02bcan, read at the seating of Pop. This is the Classic set, and it is the one highland daykeepers still run today.",
+                          "example": "This Haab year is carried by 1 Kab\u02bcan, read at the seating of Pop under the Classic set, the set highland daykeepers still keep.",
                           "description": "One line on the year bearer that names the school it was read under, because the three schools name three different bearers for the same year."
                         }
                       },
@@ -94306,17 +94521,17 @@
                           },
                           "daySign": {
                             "type": "string",
-                            "example": "chikchan",
+                            "example": "eb",
                             "description": "Machine identifier of the day sign standing at this point."
                           },
                           "daySignName": {
                             "type": "string",
-                            "example": "Chikchan",
+                            "example": "Eb\u02bc",
                             "description": "Display name of the sign at this point. A proper noun carried as data."
                           },
                           "daySignKiche": {
                             "type": "string",
-                            "example": "KAN",
+                            "example": "E",
                             "description": "K\u02bciche\u02bc name of the same sign, which is the vocabulary a cross is normally read in."
                           },
                           "number": {
@@ -94326,7 +94541,7 @@
                           },
                           "reading": {
                             "type": "string",
-                            "example": "The conception arm, eight days before the birth day, is 9 Chikchan. It is read as the root the life is drawn from.",
+                            "example": "Eight days before the birth day lies 9 Eb\u02bc, the conception arm, read as the root a life is drawn from.",
                             "description": "One line on what this point of the cross is read as."
                           }
                         },
@@ -94344,7 +94559,7 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "This day is 4 Ajaw 3 K\u02bcank\u02bcin, Long Count 13.0.0.0.0. The nawal is Ajaw, the sun at its height, the completed day and the authority that comes with finishing, carried on the coefficient 4.",
+                      "example": "Born on 4 Ajaw 3 K\u02bcank\u02bcin, Long Count 13.0.0.0.0: 4 Ajaw in the thirteen opened by 1 Kab\u02bcan, with G9 holding the night and 1 Kab\u02bcan carrying the year.",
                       "description": "One composed sentence placing the day in all three calendars, for a card headline or a chat reply."
                     },
                     "conventions": {
@@ -94369,6 +94584,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "tzolkin",
                     "haab",
@@ -95157,12 +95373,12 @@
                       "properties": {
                         "keynote": {
                           "type": "string",
-                          "example": "The nawal Ajaw, called AJPU\u02bc in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                          "example": "The nawal Ajaw, known as Ajpu\u02bc to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                           "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                         },
                         "numberReading": {
                           "type": "string",
-                          "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                          "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                           "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                         },
                         "numberBand": {
@@ -95176,7 +95392,7 @@
                             "type": "string"
                           },
                           "example": [
-                            "Finishes what was started and lets the result be seen"
+                            "Tends to finish what was started and let the result be seen"
                           ],
                           "description": "What the sign does well, as full sentences rather than keywords."
                         },
@@ -95186,13 +95402,13 @@
                             "type": "string"
                           },
                           "example": [
-                            "Needs the light on it and dims when the light moves"
+                            "May need the light on it and dim when the light moves"
                           ],
                           "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                         },
                         "guidance": {
                           "type": "string",
-                          "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                          "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                           "description": "The one thing worth doing differently under this sign."
                         }
                       },
@@ -96002,6 +96218,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Daykeepers would read this bond through 8 Men and 5 Ajaw, and through what each of those days brings. You can lift the bond out of small worries with a wider view. Their pride in a task finished often spills over into the bond, warming you both. Next to each other in the round of directions, your Men holds a vision of what the two of you could become while their Ajaw holds nerve for a hard passage, which may feel more like a relay than a mirror.",
+                          "description": "The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Nothing in the structure of the count binds Men to Ajaw, which keeps the reading on who you each are. Between your birth days lie 55 days of the count, a middle distance where difference can be interesting rather than difficult.\n\nThe numbers differ: yours is 8, a number of doubling, strength that builds on itself, and theirs is 5, the center of the four sides, where effort meets resistance. Your thirteen opens on 1 Lamat, the ripe seed and the bright star, and theirs on 1 Kib\u02bc, the owl and the pardon, two backdrops that color how each of you starts. Consider asking which part of 5 Ajaw you recognize in them, and let them name what they see of 8 Men in you.",
+                          "description": "The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed."
+                    },
                     "personA": {
                       "type": "object",
                       "properties": {
@@ -96158,7 +96394,7 @@
                     },
                     "daysApart": {
                       "type": "number",
-                      "example": 47,
+                      "example": 55,
                       "description": "How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart."
                     },
                     "components": {
@@ -96183,7 +96419,7 @@
                           },
                           "reading": {
                             "type": "string",
-                            "example": "Both days fall inside the same trecena, so the two lives are coloured by one ruling sign.",
+                            "example": "Both days fall in one trecena, so a single opening day colors both lives.",
                             "description": "One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away."
                           }
                         },
@@ -96197,17 +96433,17 @@
                     },
                     "score": {
                       "type": "number",
-                      "example": 65,
+                      "example": 45,
                       "description": "A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition."
                     },
                     "verdict": {
                       "type": "string",
-                      "example": "workable",
+                      "example": "reserved",
                       "description": "Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned."
                     },
                     "summary": {
                       "type": "string",
-                      "example": "The pair sets Lamat against Ajaw, 47 days apart in the 260 day count.",
+                      "example": "This pair brings Men together with Ajaw, a gap of 55 days on the 260-day count. No formal tie holds between these two days, which is the common case: most pairs of the 260 share nothing but the count itself.",
                       "description": "One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory."
                     },
                     "conventions": {
@@ -96232,6 +96468,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "personA",
                     "personB",
                     "daysApart",
@@ -111608,8 +111845,8 @@
                     },
                     "message": {
                       "type": "string",
-                      "example": "Karmic debt is present in the core numbers: 14, 16. Each of these represents a concentrated area of unresolved experience carried from prior incarnations, requiring deliberate attention and sustained work in this lifetime to move through.",
-                      "description": "Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found."
+                      "example": "Modern numerology, following Hans Decoz, treats 13, 14, 16 and 19 as karmic debt numbers, and your core numbers, Life Path 5, Expression 6, Soul Urge 7, Personality 8 and Birth Day 6, pass through 14 and 16. The reduction behind your Life Path shows karmic debt at 14, settling on 5, and it is not a fault to atone for: finishing an experience before reaching for the next can be the steadying practice. Another thread, 16 reducing to 7, runs through your Soul Urge: humility and openness are what it seeks, since a structure built on pride may give way to firmer inner footing.",
+                      "description": "A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text."
                     }
                   },
                   "required": [
@@ -112598,7 +112835,7 @@
           "Numerology"
         ],
         "summary": "Calculate Personal Year - Personal Year number forecast API",
-        "description": "Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.",
+        "description": "Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.",
         "security": [
           {
             "apiKey": []
@@ -112691,8 +112928,8 @@
                     },
                     "forecast": {
                       "type": "string",
-                      "example": "The Personal Year 4 introduces the most demanding work period of the cycle. After three years of initiation, cooperation, and expression, the numerological current now insists on structure, discipline, and the unglamorous labor of building something durable. This is the year to construct foundations, not to celebrate outcomes. Practical concerns move to the foreground: health systems, financial structures, professional organization, and the slow consolidation of what has been started. Shortcuts taken in this year tend to compound into problems in subsequent cycles, so the standard of care matters considerably. The 4 vibration is resistant to impulsiveness and rewards those who can sustain effort across long periods without visible reward. Physical discipline, routine, and systematic attention to detail are the signature strengths of this year. Energy may feel heavier than in the preceding years; this is appropriate rather than problematic. Not every year in a nine-year cycle is meant for outward expansion. The work of Year 4 is interior as much as exterior: clarifying priorities, eliminating waste, and strengthening the personal and professional architecture that must support the activity of Years 5 through 9. Professionally, this is a year to deepen competence rather than widen scope. Taking on responsibilities you can sustain outweighs chasing novelty. In relationships, reliability and consistency matter more than grand gestures. Show up steadily and mean what you commit to. Financial decisions made in this year benefit from conservative appraisal and thorough due diligence. This is a year to test what has been built and reinforce what holds.",
-                      "description": "Detailed year forecast (200-300 words)"
+                      "example": "Under the Pythagorean count, 2025 is your Personal Year 4: foundation work may feel slow, yet methodical progress holds; your Birth Day 6 meets it with a talent, since making others feel looked after may come naturally to you.",
+                      "description": "The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year."
                     },
                     "opportunities": {
                       "type": "array",
@@ -112723,8 +112960,8 @@
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Commit to the unglamorous work of building. Systems, routines, and disciplined follow-through are not merely means to an end this year; they are the primary product of the year. Do not mistake slowness for failure. Consistent effort in a 4 year compounds in ways that are not visible until the later years of the cycle.",
-                      "description": "Practical guidance for navigating the year"
+                      "example": "Should Personal Year 4 ask for more than expected, start where a Birth Day 6 is already strong: work and foundations take center stage, giving recent ideas practical form.",
+                      "description": "An invitation for the year, offered as a possibility and tied to the Birth Day."
                     }
                   },
                   "required": [
@@ -113278,12 +113515,11 @@
                         "type": "string"
                       },
                       "example": [
-                        "Strong foundational connection between the two energies",
-                        "Clear and productive communication on most subjects",
-                        "Balanced distribution of complementary strengths",
-                        "Reliable capacity for mutual support"
+                        "In the Life Path, your 5 lends an appetite for new places, new people and new ideas, while their 1 lends self-starting courage that gets a plan moving while others are still weighing it.",
+                        "Between your Expression 6 and their Expression 1, the bond draws on an eye for balance and for what makes a place welcoming, as well as an original streak that likes to sketch the plan and then steer it.",
+                        "What you seek in the Soul Urge, meaningful conversation and a closeness that allows privacy for your 7, sits beside what they seek, lively company and the chance to try something new together for their 5."
                       ],
-                      "description": "Key relationship strengths"
+                      "description": "What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge."
                     },
                     "challenges": {
                       "type": "array",
@@ -113291,15 +113527,15 @@
                         "type": "string"
                       },
                       "example": [
-                        "Periodic friction around differing approaches to specific problems",
-                        "Misunderstandings that arise from different underlying problem-solving styles"
+                        "Watch for the meeting point of so many plans at once that none gets finished, from your Life Path 5, and impatience whenever the pace is set by someone slower, from their Life Path 1.",
+                        "Under pressure, your Soul Urge 7 may show suspicion or over-analysis when feelings ask for plain words just as their Soul Urge 5 shows restlessness once things settle into a fixed pattern."
                       ],
-                      "description": "Potential relationship challenges"
+                      "description": "Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Work with the strengths this pairing provides and communicate openly about the areas of friction. A solid underlying connection can sustain honest engagement with difficulties. Do not take the foundation for granted or assume it will maintain itself without care.",
-                      "description": "Practical relationship advice"
+                      "example": "Easy company is likely with your Life Path 5 and their Life Path 1, among the easier Pythagorean matches in the table of Hans Decoz: change often acts as your teacher, and the road keeps opening through variety, travel and fresh experience; meanwhile they offer the nerve to open a path where nothing was marked before. Side by side, your Expression 6 and their Expression 1 show two ways of meeting the world: taking responsibility for others and making an arrangement fair may suit you well; they tend to lead with inventive leadership that prefers authoring an effort to merely joining it. Your private wish reads as Soul Urge 7 and theirs as 5: quiet time with a question worth thinking through could be the private longing, while they seek adventure shared, with plenty of room to roam. When plans come together without effort, the 5 and 1 pairing may be at work, with your share of it perhaps in versatility and quick thinking, ready for whatever turns up next.",
+                      "description": "The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close."
                     }
                   },
                   "required": [
@@ -113556,7 +113792,7 @@
           "Numerology"
         ],
         "summary": "Generate numerology chart - Complete numerology reading API",
-        "description": "Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.",
+        "description": "Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.",
         "security": [
           {
             "apiKey": []
@@ -114565,8 +114801,8 @@
                             },
                             "forecast": {
                               "type": "string",
-                              "example": "The Personal Year 4 introduces the most demanding work period of the cycle. After three years of initiation, cooperation, and expression, the numerological current now insists on structure, discipline, and the unglamorous labor of building something durable. This is the year to construct foundations, not to celebrate outcomes. Practical concerns move to the foreground: health systems, financial structures, professional organization, and the slow consolidation of what has been started. Shortcuts taken in this year tend to compound into problems in subsequent cycles, so the standard of care matters considerably. The 4 vibration is resistant to impulsiveness and rewards those who can sustain effort across long periods without visible reward. Physical discipline, routine, and systematic attention to detail are the signature strengths of this year. Energy may feel heavier than in the preceding years; this is appropriate rather than problematic. Not every year in a nine-year cycle is meant for outward expansion. The work of Year 4 is interior as much as exterior: clarifying priorities, eliminating waste, and strengthening the personal and professional architecture that must support the activity of Years 5 through 9. Professionally, this is a year to deepen competence rather than widen scope. Taking on responsibilities you can sustain outweighs chasing novelty. In relationships, reliability and consistency matter more than grand gestures. Show up steadily and mean what you commit to. Financial decisions made in this year benefit from conservative appraisal and thorough due diligence. This is a year to test what has been built and reinforce what holds.",
-                              "description": "Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points."
+                              "example": "Under the Pythagorean count, 2025 is your Personal Year 4: foundation work may feel slow, yet methodical progress holds; your Birth Day 6 meets it with a talent, since making others feel looked after may come naturally to you.",
+                              "description": "The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint."
                             },
                             "opportunities": {
                               "type": "array",
@@ -114596,8 +114832,8 @@
                             },
                             "advice": {
                               "type": "string",
-                              "example": "Commit to the unglamorous work of building. Systems, routines, and disciplined follow-through are not merely means to an end this year; they are the primary product of the year. Do not mistake slowness for failure. Consistent effort in a 4 year compounds in ways that are not visible until the later years of the cycle.",
-                              "description": "Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy."
+                              "example": "Should Personal Year 4 ask for more than expected, start where a Birth Day 6 is already strong: work and foundations take center stage, giving recent ideas practical form.",
+                              "description": "An invitation for the Personal Year, offered as a possibility and tied to the Birth Day."
                             },
                             "personalMonth": {
                               "type": "object",
@@ -115175,6 +115411,26 @@
                       "type": "string",
                       "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. Karmic lessons carried by the name: 1. Each points to an area of underdeveloped experience that holds growth potential in this lifetime. Karmic debt 14, 16 is present in the chart and warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
                       "description": "AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews."
+                    },
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "In the modern Pythagorean system, after Juno Jordan, your Life Path 5 is the road and your Expression 6 the one who walks it: freedom may be the theme life returns to, learning by trying many things and moving on once the point is learned, and caring work, teaching, advising or making a space beautiful likely suits your talent. The vowels of your name give a Soul Urge 7, the consonants a Personality 8, and the gap between them is worth reading: a quiet place and good books could be the private longing, but authority often shows in your manner, polished and efficient.",
+                          "description": "The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Much of what recurs in your life belongs to the Life Path 5: your path often runs through the unexpected, where a quick mind can adapt and progress; alongside it, a gift for languages, people and new places likely comes easily. Counted from every letter of your name, an Expression 6 describes what you are equipped to do: taking responsibility for others and making an arrangement fair may suit you well, and yet carrying the troubles of others can weigh on you, and letting someone handle their own often frees both.\n\nBorn on a day that reads as 6, you carry a talent that serves the Life Path 5: making others feel looked after may come naturally to you. Add the Life Path 5 to the Expression 6 and you reach a Maturity 11, an aim that tends to sharpen from the mid thirties on: teaching what intuition has shown you could become the later calling.\n\nMaster intensity marks Maturity 11: added weight rather than standing, with the plain digit beneath it as the everyday mode. The reduction behind your Life Path shows karmic debt at 14, settling on 5, and it is not a fault to atone for: balance is what this asks, enjoying change without letting it pull you off course. Alongside it, 16 settles on 7 within your Soul Urge: humility and openness are what it seeks, since a structure built on pride may give way to firmer inner footing. No letter in your name carries the value 7, which places it among your karmic lessons: questioning before concluding may take practice, and research repays the patience.\n\nAcross 2025, a Personal Year 4 sets the tone: work and foundations take center stage, giving recent ideas practical form. Whenever a choice feels unclear, asking what a Life Path 5 and an Expression 6 would each prefer may show the way through.",
+                          "description": "The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text."
                     }
                   },
                   "required": [
@@ -115182,7 +115438,8 @@
                     "coreNumbers",
                     "additionalInsights",
                     "maturityStatus",
-                    "summary"
+                    "summary",
+                    "interpretation"
                   ]
                 }
               }
@@ -117482,8 +117739,8 @@
                     },
                     "note": {
                       "type": "string",
-                      "example": "The two systems diverge for this name: Pythagorean points to 22 while Chaldean points to 7.",
-                      "description": "Plain-language comparison of the two systems for this name."
+                      "example": "Your 22 in Pythagorean numbering sits beside 7 on the Chaldean table, and the gap is the interesting part: large-scale building likely suits you, turning an ideal into a working structure, against a reflective, philosophical depth with a hint of mystery on the Chaldean side.",
+                      "description": "What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers."
                     }
                   },
                   "required": [
@@ -117857,8 +118114,8 @@
                     },
                     "guidance": {
                       "type": "string",
-                      "example": "An expansive vibration ruled by Jupiter. Excellent for growth, communication and creativity, favoring brands built on expertise, advice and reputation.",
-                      "description": "Plain-language guidance for using this number as a brand."
+                      "example": "If the aim is dignity and quiet ambition that people take seriously, the rating rests on the root 3, which fits that image, and the compound 21 tints it with honor reached through persistence and patient trial.",
+                      "description": "A conditional note on the kind of offer the root suits, read with the compound beside it."
                     },
                     "calculation": {
                       "type": "string",
@@ -117915,8 +118172,8 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "Ford has a Chaldean business root of 3 (excellent). An expansive vibration ruled by Jupiter. Excellent for growth, communication and creativity, favoring brands built on expertise, advice and reputation.",
-                      "description": "One-line plain-language verdict for the business name."
+                      "example": "Ford settles on the root 3, which Cheiro judges an excellent root for a name when each word is summed on its own in Chaldean numerology; the compound 21 beside it brings the crown of the Magi, an image of advancement after long tests, and the root points to dignity, poise and a measured, ambitious bearing.",
+                      "description": "The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave."
                     }
                   },
                   "required": [

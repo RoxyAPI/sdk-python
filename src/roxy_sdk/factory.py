@@ -303,12 +303,16 @@ class AstrologyDomain(_BaseDomain):
             params["lang"] = lang
         return await self._post_async(f"/astrology/arabic-lots", body, params=params or None)
 
-    def calculate_aspects(self, *, date: str, time: str, timezone: str, planets: list[str] | None = None, aspect_types: list[str] | None = None, lang: str | None = None) -> Any:
+    def calculate_aspects(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, planets: list[str] | None = None, aspect_types: list[str] | None = None, lang: str | None = None) -> Any:
         """Calculate planetary aspects - Aspect finder for any date and time"""
         body: dict[str, Any] = {}
         body["date"] = date
         body["time"] = time
         body["timezone"] = timezone
+        if latitude is not None:
+            body["latitude"] = latitude
+        if longitude is not None:
+            body["longitude"] = longitude
         if planets is not None:
             body["planets"] = planets
         if aspect_types is not None:
@@ -318,12 +322,16 @@ class AstrologyDomain(_BaseDomain):
             params["lang"] = lang
         return self._post(f"/astrology/aspects", body, params=params or None)
 
-    async def calculate_aspects_async(self, *, date: str, time: str, timezone: str, planets: list[str] | None = None, aspect_types: list[str] | None = None, lang: str | None = None) -> Any:
+    async def calculate_aspects_async(self, *, date: str, time: str, timezone: str, latitude: float | None = None, longitude: float | None = None, planets: list[str] | None = None, aspect_types: list[str] | None = None, lang: str | None = None) -> Any:
         """Calculate planetary aspects - Aspect finder for any date and time (async)"""
         body: dict[str, Any] = {}
         body["date"] = date
         body["time"] = time
         body["timezone"] = timezone
+        if latitude is not None:
+            body["latitude"] = latitude
+        if longitude is not None:
+            body["longitude"] = longitude
         if planets is not None:
             body["planets"] = planets
         if aspect_types is not None:
