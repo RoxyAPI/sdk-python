@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "RoxyAPI Python SDK"
-abstract: "Official Python SDK for RoxyAPI. Sync and async clients for 258+ endpoints across 18+ spiritual intelligence domains. MCP ready."
+abstract: "Astrology API SDK for Python: 261+ endpoints across 18+ insight domains on one key, verified against NASA JPL Horizons. Sync and async, MCP ready."
 authors:
   - name: "RoxyAPI"
 url: "https://github.com/RoxyAPI/sdk-python"

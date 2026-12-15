@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "roxy-sdk"
 version = "1.3.7"
-description = "Python SDK for RoxyAPI. Astrology, tarot, numerology, and more."
+description = "Astrology API SDK for Python: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Sync, async, MCP ready."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -22,6 +22,7 @@ keywords = [
     "kundli",
     "birth-chart",
     "natal-chart",
+    "human-design",
     "iching",
     "crystals",
     "angel-numbers",

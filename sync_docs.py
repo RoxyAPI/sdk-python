@@ -106,12 +106,12 @@ def render_langs_block(all_domains: list[Domain], *, terse: bool) -> str:
     default_clause = f" Defaults to `{default}`." if default else ""
     if terse:
         note = (
-            f"{len(codes)} languages: {code_list}.{default_clause} "
+            f"{len(codes)}+ languages: {code_list}.{default_clause} "
             f"Supported: {supported_list}. English-only: {english_only_list}."
         )
     else:
         note = (
-            f"Interpretations and editorial text are available in {len(codes)} languages: "
+            f"Interpretations and editorial text are available in {len(codes)}+ languages: "
             f"{code_list}. Pass `lang` as a keyword argument on any supported method."
             f"{default_clause} Supported: {supported_list}. English-only: {english_only_list}. "
             "Languages without translations yet fall back to English."

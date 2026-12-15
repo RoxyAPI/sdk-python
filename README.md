@@ -12,11 +12,13 @@
 [![API Reference](https://img.shields.io/badge/api%20reference-roxyapi.com-blue)](https://roxyapi.com/api-reference)
 [![License](https://img.shields.io/github/license/RoxyAPI/sdk-python)](https://github.com/RoxyAPI/sdk-python/blob/main/LICENSE)
 
-Python SDK for astrology, Vedic astrology, tarot, numerology, and more.
+Astrology API SDK for Python: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Sync, async, MCP ready.
 
-One API key. Sync and async (every method has an `_async` suffix). Verified against NASA JPL Horizons.
+[RoxyAPI](https://roxyapi.com) is the data layer for insight, belief and prediction products, built for Python apps, backends and AI agents: 261+ endpoints across 18+ domains on one key, interpretations in 10+ languages.
 
-The fastest way to add natal charts, daily horoscopes, synastry, Vedic kundli, tarot spreads, numerology, human design bodygraphs, and transit forecasts to FastAPI, Django, Flask, or any Python project. 18+ domains behind a single [Roxy](https://roxyapi.com) subscription, interpretations in 10+ languages.
+231 of 231 planet positions verified against NASA JPL Horizons in the [open benchmark](https://roxyapi.github.io/astrology-api-benchmark/).
+
+A free daily allowance, no account needed; plans from $39 a month for every domain. [Pricing](https://roxyapi.com/pricing).
 
 ## Install
 
@@ -399,7 +401,7 @@ birthstone = roxy.crystals.get_birthstones(month="1")
 
 ### 16. Dream interpretation API (symbol dictionary, search)
 
-A 2,000+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
+A 2,200+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
 
 ```python
 # Symbol detail. Every "what does it mean to dream about X" page lands here.
@@ -458,7 +460,7 @@ Never expose your API key client-side. Call Roxy from server code only.
 ## Multi-language responses
 
 <!-- BEGIN:LANGS -->
-Interpretations and editorial text are available in 10 languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass `lang` as a keyword argument on any supported method. Defaults to `en`. Supported: `astrology`, `vedic_astrology`, `forecast`, `human_design`, `chinese_astrology`, `feng_shui`, `mesoamerican_astrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angel_numbers`, `reports`, `languages`. English-only: `dreams`, `location`, `usage`. Languages without translations yet fall back to English.
+Interpretations and editorial text are available in 10+ languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass `lang` as a keyword argument on any supported method. Defaults to `en`. Supported: `astrology`, `vedic_astrology`, `forecast`, `human_design`, `chinese_astrology`, `feng_shui`, `mesoamerican_astrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angel_numbers`, `reports`, `languages`. English-only: `dreams`, `location`, `usage`. Languages without translations yet fall back to English.
 <!-- END:LANGS -->
 
 ```python
